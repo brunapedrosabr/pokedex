@@ -1,0 +1,16 @@
+# Dependências e builds
+node_modules/
+dist/
+target/
+
+# Credenciais (MongoDB Atlas e Gemini) — nunca vão para o GitHub
+.env
+.env.local
+
+# IDEs e sistema
+.idea/
+*.iml
+.vscode/*
+!.vscode/extensions.json
+.DS_Store
+Thumbs.db

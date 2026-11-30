@@ -1,0 +1,75 @@
+# Testes da API — abra no VS Code com a extensão "REST Client" e clique em "Send Request".
+# (No Postman, Insomnia ou Thunder Client, use os mesmos métodos, URLs e corpos.)
+
+@api = http://localhost:8080/api
+
+### Listar todos os Pokémon
+GET {{api}}/pokemons
+
+### Buscar um Pokémon pelo ID
+GET {{api}}/pokemons/25
+
+### Buscar por nome (desafio opcional)
+GET {{api}}/pokemons?name=char
+
+### Filtrar por tipo (desafio opcional)
+GET {{api}}/pokemons?type=Fire
+
+### Nome + tipo juntos
+GET {{api}}/pokemons?name=saur&type=Grass
+
+### Cadastrar um Pokémon (o id é gerado automaticamente)
+POST {{api}}/pokemons
+Content-Type: application/json
+
+{
+  "name": "Pikachu Rei",
+  "types": ["Electric", "Psychic"],
+  "stats": { "hp": 120, "attack": 80, "defense": 60, "specialAttack": 110, "specialDefense": 70, "speed": 130 },
+  "imageUrl": ""
+}
+
+### Atualizar um Pokémon (troque 152 pelo id criado acima)
+PUT {{api}}/pokemons/152
+Content-Type: application/json
+
+{
+  "name": "Pikachu Imperador",
+  "types": ["Electric"],
+  "stats": { "hp": 130, "attack": 85, "defense": 65, "specialAttack": 115, "specialDefense": 75, "speed": 135 }
+}
+
+### Excluir um Pokémon
+DELETE {{api}}/pokemons/152
+
+### Erro de validação (nome vazio e HP fora do limite) → 400
+POST {{api}}/pokemons
+Content-Type: application/json
+
+{
+  "name": "",
+  "types": ["Fire"],
+  "stats": { "hp": 999, "attack": 50, "defense": 50, "specialAttack": 50, "specialDefense": 50, "speed": 50 }
+}
+
+### Pokémon que não existe → 404
+GET {{api}}/pokemons/9999
+
+### Listar os tipos
+GET {{api}}/types
+
+### Listar os treinadores
+GET {{api}}/trainers
+
+### Pokémon de um treinador (relação treinador → Pokémon)
+GET {{api}}/trainers/1/pokemons
+
+### Equipe IA (precisa de GEMINI_API_KEY no backend/.env)
+POST {{api}}/equipe
+Content-Type: application/json
+
+{
+  "opponent": "Misty, com Staryu e Starmie, rápidos e com ataques de água",
+  "pokemonIds": [25, 3, 6, 9, 131, 143],
+  "teamSize": 3
+}
